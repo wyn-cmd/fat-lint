@@ -40,6 +40,12 @@ def problem(code, severity, rel_path, message):
 # regardless of where it sits in the tree.
 def name_problems(name, rel_path):
     problems = []
+    if not name:
+        problems.append(problem(
+            "empty-name", "error", rel_path,
+            "name is empty",
+        ))
+        return problems
 
     # Collect every distinct illegal character so one message covers them all.
     bad = sorted({ch for ch in name if ch in INVALID_CHARS or ord(ch) < 32})
